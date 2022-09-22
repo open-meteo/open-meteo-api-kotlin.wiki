@@ -3,18 +3,20 @@
 ```kotlin
 import com.openmeteo.api.OpenMeteo
 
-OpenMeteo("Amsterdam")
+val response = OpenMeteo("Amsterdam")
     .currentWeather(TemperatureUnit.Fahrenheit)
-    .getOrNull()?.run {
+    .getOrNull()
 
-        println("+-- $city")
-        println("| Coordinates: [ $latitude, $longitude ]")
-        currentWeather?.run {
-            println("| Timestamp:   $time")
-            println("| Temperature: $temperature°F")
-            println("| Message:     $weatherCode")
-            println("+")
-        }
+response?.run {
 
+    println("+-- $city")
+    println("| Coordinates: [ $latitude, $longitude ]")
+    currentWeather?.run {
+        println("| Timestamp:   $time")
+        println("| Temperature: $temperature°F")
+        println("| Message:     $weatherCode")
+        println("+")
     }
+
+} ?: println("Error")
 ```
