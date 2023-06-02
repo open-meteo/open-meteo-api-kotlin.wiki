@@ -9,13 +9,11 @@ val response = OpenMeteo("Amsterdam")
 
 response?.run {
 
-    println("+-- $city")
-    println("| Coordinates: [ $latitude, $longitude ]")
+    println("Coordinates: [ $latitude, $longitude ]")
     currentWeather?.run {
-        println("| Timestamp:   $time")
-        println("| Temperature: $temperature°F")
-        println("| Message:     $weatherCode")
-        println("+")
+        println("Timestamp:   $time")
+        println("Temperature: $temperature°F")
+        println("Message:     $weatherCode")
     }
 
 } ?: println("Error")
