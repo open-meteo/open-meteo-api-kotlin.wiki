@@ -26,6 +26,18 @@ dependencies {
 }
 ```
 
+3. If you get the error: `Build was configured to prefer settings repositories over project repositories but repository 'maven' was added by build file 'build.gradle'` update the `dependencyResolutionManagement` your root settings.gradle file like this:
+```gradle
+dependencyResolutionManagement {
+    // repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS) // this threw the error
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS) // you may also set it to PREFER_PROJECT to avoid the warning
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+```
+
 ## Android
 
 1. Add the JitPack repository to your settings.gradle file:
@@ -46,6 +58,18 @@ dependencyResolutionManagement {
 dependencies {
 	...
 	implementation 'com.open-meteo:open-meteo-api-kotlin:$version'
+}
+```
+
+3. If you get the error: `Build was configured to prefer settings repositories over project repositories but repository 'maven' was added by build file 'build.gradle'` update the `dependencyResolutionManagement` your root settings.gradle file like this:
+```gradle
+dependencyResolutionManagement {
+    // repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS) // this threw the error
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS) // you may also set it to PREFER_PROJECT to avoid the warning
+    repositories {
+        google()
+        mavenCentral()
+    }
 }
 ```
 
