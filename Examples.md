@@ -1,28 +1,25 @@
 ## Forecast
 
 ```kotlin
-import com.openmeteo.api.Forecast
-import com.openmeteo.api.common.query.City
+import com.openmeteo.api.common.Response
 import com.openmeteo.api.common.time.Timezone
+import com.openmeteo.api.common.units.TemperatureUnit
 
-val query = Forecast.Query(
-  latitude = City.Amsterdam.latitude,
-  longitude = City.Amsterdam.longitude,
-  daily = Forecast.Daily { listOf(
-    weathercode, sunrise, sunset, temperature2mMax, temperature2mMin
-  ) },
-  currentWeather = true,
-)
-
-Forecast(query).getOrThrow().run {
-
-    println("Coordinates: [ $latitude, $longitude ]")
-    currentWeather?.run {
-        println("Timestamp:   $time")
-        println("Temperature: $temperature°C")
-        println("Message:     $weatherCode")
-        println("Daylight:    $isDay")
+@OptIn(Response.ExperimentalGluedUnitTimeStepValues::class)
+fun main() {
+    val om = OpenMeteo("Trieste", "it")
+    val forecast = om.forecast {
+        daily = Forecast.Daily {
+            listOf(temperature2mMin, temperature2mMax)
+        }
+        temperatureUnit = TemperatureUnit.Fahrenheit
+        timezone = Timezone.auto
+    }.getOrThrow()
+    Forecast.Daily.run {
+        forecast.daily.getValue(temperature2mMax).run {
+            println("# $temperature2mMax ($unit)")
+            values.forEach{ (t, v) -> println("> $t | $v") }
+        }
     }
-
 }
 ```
